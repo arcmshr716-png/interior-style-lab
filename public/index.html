@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interior Style Lab | インテリア診断</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🏠</span>
+        <span class="logo-text">Interior Style Lab</span>
+      </div>
+      <p class="logo-sub">あなたの部屋が語る、あなたの物語</p>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">
+        あなたの部屋の<br>
+        <em>インテリアMBTI</em>を<br>
+        診断します
+      </h1>
+      <p class="hero-desc">
+        部屋の写真1枚をアップロードするだけで、AIがあなたのインテリアスタイル・居住者の性格・詳細分析・改善アドバイスを総合診断します。
+      </p>
+    </div>
+    <div class="hero-badges">
+      <span class="badge">✨ AIが瞬時に分析</span>
+      <span class="badge">🎭 8種のインテリアMBTI</span>
+      <span class="badge">📊 スコア可視化</span>
+    </div>
+  </section>
+
+  <section class="upload-section" id="uploadSection">
+    <div class="container">
+      <div class="upload-card" id="uploadCard">
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-icon">📷</div>
+          <h2 class="upload-title">部屋の写真をアップロード</h2>
+          <p class="upload-desc">ドラッグ＆ドロップ、またはクリックして選択<br>JPG / PNG / WebP（最大10MB）</p>
+          <label class="upload-btn" for="fileInput">写真を選ぶ</label>
+          <input type="file" id="fileInput" accept="image/*" hidden>
+        </div>
+        <div class="preview-area" id="previewArea" style="display:none">
+          <img id="previewImg" alt="プレビュー">
+          <div class="preview-overlay">
+            <button class="change-btn" id="changeBtn">📷 写真を変更</button>
+          </div>
+        </div>
+        <button class="analyze-btn" id="analyzeBtn" disabled>
+          <span class="btn-text">🔍 診断スタート</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="loading-section" id="loadingSection" style="display:none">
+    <div class="loading-inner">
+      <div class="loading-animation">
+        <div class="room-scan">
+          <div class="scan-line"></div>
+          <div class="scan-dots"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+      <h2 class="loading-title">AIが分析中です…</h2>
+      <div class="loading-steps" id="loadingSteps">
+        <div class="step active" data-step="1">🎨 インテリアスタイルを解析中</div>
+        <div class="step" data-step="2">🔍 空間の詳細を読み取り中</div>
+        <div class="step" data-step="3">🧠 居住者のプロフィールを推定中</div>
+        <div class="step" data-step="4">✨ 診断レポートを生成中</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="results-section" id="resultsSection" style="display:none">
+    <div class="container">
+      <div class="type-card" id="typeCard">
+        <div class="type-header">
+          <span class="type-label">あなたの部屋のインテリアMBTI</span>
+          <div class="type-emoji" id="typeEmoji">🌿</div>
+        </div>
+        <div class="type-code" id="typeCode">THE NEST</div>
+        <div class="type-name" id="typeName">ナチュラル＆オーガニック</div>
+        <div class="type-tagline" id="typeTagline">自然と調和する穏やかな巣</div>
+        <div class="type-description" id="typeDescription"></div>
+        <div class="type-catchphrase-wrap">
+          <span class="catchphrase-label">この部屋を一言で言うと</span>
+          <div class="catchphrase" id="catchphrase"></div>
+        </div>
+      </div>
+      <div class="section-card score-card">
+        <h3 class="section-title">📊 総合スコア</h3>
+        <div class="score-layout">
+          <div class="score-circle-wrap">
+            <svg class="score-circle" viewBox="0 0 120 120">
+              <circle class="circle-bg" cx="60" cy="60" r="50"/>
+              <circle class="circle-progress" id="scoreCircle" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"/>
+            </svg>
+            <div class="score-number-wrap">
+              <span class="score-number" id="overallScore">0</span>
+              <span class="score-label">/ 100</span>
+            </div>
+          </div>
+          <div class="score-breakdown">
+            <div class="breakdown-item" data-key="cleanliness"><span class="breakdown-label">清潔感・整頓</span><div class="breakdown-bar-wrap"><div class="breakdown-bar"><div class="breakdown-fill"></div></div><span class="breakdown-val">0</span></div></div>
+            <div class="breakdown-item" data-key="styleConsistency"><span class="breakdown-label">スタイル統一感</span><div class="breakdown-bar-wrap"><div class="breakdown-bar"><div class="breakdown-fill"></div></div><span class="breakdown-val">0</span></div></div>
+            <div class="breakdown-item" data-key="colorHarmony"><span class="breakdown-label">色彩バランス</span><div class="breakdown-bar-wrap"><div class="breakdown-bar"><div class="breakdown-fill"></div></div><span class="breakdown-val">0</span></div></div>
+            <div class="breakdown-item" data-key="lighting"><span class="breakdown-label">照明・明るさ</span><div class="breakdown-bar-wrap"><div class="breakdown-bar"><div class="breakdown-fill"></div></div><span class="breakdown-val">0</span></div></div>
+            <div class="breakdown-item" data-key="functionality"><span class="breakdown-label">機能性・動線</span><div class="breakdown-bar-wrap"><div class="breakdown-bar"><div class="breakdown-fill"></div></div><span class="breakdown-val">0</span></div></div>
+            <div class="breakdown-item" data-key="uniqueness"><span class="breakdown-label">個性・独自性</span><div class="breakdown-bar-wrap"><div class="breakdown-bar"><div class="breakdown-fill"></div></div><span class="breakdown-val">0</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-card"><h3 class="section-title">🎨 インテリアスタイル構成</h3><div class="style-breakdown" id="styleBreakdown"></div></div>
+      <div class="section-card resident-card">
+        <h3 class="section-title">👤 居住者プロフィール分析</h3>
+        <div class="resident-grid">
+          <div class="resident-main">
+            <div class="resident-age" id="residentAge"></div>
+            <div class="resident-values" id="residentValues"></div>
+            <div class="resident-lifestyle" id="residentLifestyle"></div>
+            <div class="mbti-hint" id="mbtiHint"></div>
+          </div>
+          <div class="resident-tags">
+            <div class="tags-section"><span class="tags-label">🧠 性格特徴</span><div class="tags" id="personalityTags"></div></div>
+            <div class="tags-section"><span class="tags-label">🎯 趣味・関心</span><div class="tags" id="hobbyTags"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="section-card"><h3 class="section-title">🔍 詳細分析</h3><div class="detail-grid" id="detailGrid"></div></div>
+      <div class="section-card funfact-card" id="funFactCard">
+        <div class="funfact-icon">💡</div>
+        <div class="funfact-content">
+          <span class="funfact-label">AIが発見したこと</span>
+          <p class="funfact-text" id="funFactText"></p>
+        </div>
+      </div>
+      <div class="section-card"><h3 class="section-title">✨ 改善アドバイス</h3><div class="improvements-list" id="improvementsList"></div></div>
+      <div class="section-card"><h3 class="section-title">💞 相性の良いインテリアタイプ</h3><div class="compatible-types" id="compatibleTypes"></div></div>
+      <div class="retry-section"><button class="retry-btn" id="retryBtn">🔄 別の部屋を診断する</button></div>
+    </div>
+  </section>
+
+  <section class="types-section">
+    <div class="container">
+      <h2 class="types-heading">8つのインテリアMBTIタイプ</h2>
+      <div class="types-grid">
+        <div class="type-ref" data-type="NEST"><span class="type-ref-emoji">🌿</span><span class="type-ref-code">NEST</span><span class="type-ref-name">ナチュラル＆オーガニック</span></div>
+        <div class="type-ref" data-type="EDGE"><span class="type-ref-emoji">⚡</span><span class="type-ref-code">EDGE</span><span class="type-ref-name">モダン＆ミニマリスト</span></div>
+        <div class="type-ref" data-type="SOUL"><span class="type-ref-emoji">🏛️</span><span class="type-ref-code">SOUL</span><span class="type-ref-name">クラシック＆エレガント</span></div>
+        <div class="type-ref" data-type="BOLD"><span class="type-ref-emoji">🎨</span><span class="type-ref-code">BOLD</span><span class="type-ref-name">マキシマリスト＆カラフル</span></div>
+        <div class="type-ref" data-type="LOFT"><span class="type-ref-emoji">🔧</span><span class="type-ref-code">LOFT</span><span class="type-ref-name">インダストリアル＆クリエイティブ</span></div>
+        <div class="type-ref" data-type="FLOW"><span class="type-ref-emoji">🌊</span><span class="type-ref-code">FLOW</span><span class="type-ref-name">コースタル＆リラックス</span></div>
+        <div class="type-ref" data-type="CRAFT"><span class="type-ref-emoji">🧶</span><span class="type-ref-code">CRAFT</span><span class="type-ref-name">ボヘミアン＆エクレクティック</span></div>
+        <div class="type-ref" data-type="ZEN"><span class="type-ref-emoji">🍃</span><span class="type-ref-code">ZEN</span><span class="type-ref-name">ジャパンディ＆禅</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><p>Interior Style Lab — Powered by Claude AI</p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
